@@ -5,6 +5,8 @@ from typing import Callable
 
 from pydantic import BaseModel
 
+from tools.retrieval import SearchInput, search_knowledge
+
 
 @dataclass(frozen=True)
 class Tool:
@@ -29,4 +31,11 @@ class Tool:
 # with a description, a Pydantic input model, and your implementation function.
 # Define input models with extra="forbid", validate required fields, and match
 # field names to the function's parameters.
-TOOLS: dict[str, Tool] = {}
+TOOLS: dict[str, Tool] = {
+    "search_knowledge": Tool(
+        "Search the waste knowledge base. Use for laws, SDG 12, concepts and how-to questions. "
+        "Do not use for greetings or off-topic requests. Write the query in English.",
+        SearchInput,
+        search_knowledge,
+    ),
+}

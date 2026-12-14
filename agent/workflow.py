@@ -37,7 +37,13 @@ def finalize(state):
     answer = state["answer"]
     if any(item["result"].get("status") == "error" for item in state["observations"]):
         answer += "\n\nNote: one of my tools could not complete, so this answer may be incomplete."
-    return {"answer": answer[:4000]}
+    titles = [
+        passage["title"]
+        for item in state["observations"]
+        for passage in item["result"].get("passages", [])
+    ]
+    footer = "\n\nSources searched: " + "; ".join(dict.fromkeys(titles)) if titles else ""
+    return {"answer": answer[: 4000 - len(footer)] + footer}
 
 
 def decide(state):
