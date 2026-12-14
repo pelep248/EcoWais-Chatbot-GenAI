@@ -5,7 +5,11 @@ from typing import Callable
 
 from pydantic import BaseModel
 
+from tools.composting import CompostInput, plan_composting
+from tools.dropoff import DropOffInput, find_drop_off_options
+from tools.impact import ImpactInput, calculate_waste_impact
 from tools.retrieval import SearchInput, search_knowledge
+from tools.waste_items import ItemInput, classify_waste_item
 
 
 @dataclass(frozen=True)
@@ -37,5 +41,23 @@ TOOLS: dict[str, Tool] = {
         "Do not use for greetings or off-topic requests. Write the query in English.",
         SearchInput,
         search_knowledge,
+    ),
+    "classify_waste_item": Tool(
+        "Use when the user names a specific item and asks how or where to sort or throw it.",
+        ItemInput, classify_waste_item,
+    ),
+    "calculate_waste_impact": Tool(
+        "Use when the user gives a quantity of a habit and wants totals or savings. "
+        "Convert daily amounts to weekly. Ask for the quantity if missing.",
+        ImpactInput, calculate_waste_impact,
+    ),
+    "plan_composting": Tool(
+        "Use when the user wants a composting plan. Ask for household size and weekly food "
+        "scraps if missing. With no yard, use bokashi or bin.",
+        CompostInput, plan_composting,
+    ),
+    "find_drop_off_options": Tool(
+        "Use when the user asks where to bring or surrender a material.",
+        DropOffInput, find_drop_off_options,
     ),
 }
