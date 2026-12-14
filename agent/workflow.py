@@ -8,9 +8,10 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
 from agent.controller import choose
+from agent.guard import REFUSAL, check
 from tools.registry import TOOLS
 
-MAX_DECISIONS = 4
+MAX_DECISIONS = 5
 logger = logging.getLogger(__name__)
 
 
@@ -21,6 +22,22 @@ class State(TypedDict):
     decision: dict
     steps: int
     answer: str
+    flags: list[str]
+
+
+def input_guard(state):
+    result = check(state["query"])
+    update = {"flags": result["flags"]}
+    if result["blocked"]:
+        update["answer"] = REFUSAL
+    return update
+
+
+def finalize(state):
+    answer = state["answer"]
+    if any(item["result"].get("status") == "error" for item in state["observations"]):
+        answer += "\n\nNote: one of my tools could not complete, so this answer may be incomplete."
+    return {"answer": answer[:4000]}
 
 
 def decide(state):
@@ -63,10 +80,16 @@ def next_step(state):
 
 
 builder = StateGraph(State)
+builder.add_node("input_guard", input_guard)
+builder.add_node("finalize", finalize)
 builder.add_node("decide", decide)
 builder.add_node("tool", execute_tool)
-builder.add_edge(START, "decide")
-builder.add_conditional_edges("decide", next_step, {"finish": END, "tool": "tool"})
+builder.add_edge(START, "input_guard")
+builder.add_conditional_edges(
+    "input_guard", lambda s: "finalize" if s["answer"] else "decide", ["finalize", "decide"]
+)
+builder.add_edge("finalize", END)
+builder.add_conditional_edges("decide", next_step, {"finish": "finalize", "tool": "tool"})
 builder.add_edge("tool", "decide")
 graph = builder.compile()
 
@@ -79,5 +102,6 @@ def reply(query, history):
         "decision": {},
         "steps": 0,
         "answer": "",
+        "flags": [],
     })
-    return {"answer": result["answer"][:4000], "tools": [item["tool"] for item in result["observations"]]}
+    return {"answer": result["answer"], "tools": [item["tool"] for item in result["observations"]]}

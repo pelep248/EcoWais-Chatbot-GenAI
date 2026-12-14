@@ -33,7 +33,7 @@ def choose(state):
         return {"answer": "Set your project instructions in agent/prompt.py and add your Gemini key to .env to begin."}
 
     # The model sees a bounded snapshot. Observations belong to this turn only.
-    data = {key: state[key] for key in ("query", "history", "observations")}
+    data = {key: state[key] for key in ("query", "history", "observations", "flags")}
     response = model().invoke([
         ("system", SYSTEM_PROMPT),
         ("human", json.dumps(data, ensure_ascii=False)),
