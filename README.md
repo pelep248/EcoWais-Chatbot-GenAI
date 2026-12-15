@@ -1,65 +1,70 @@
 # EcoWais
 
-SDG 12 chatbot that helps Filipino households, students and small food businesses cut waste.
-
-**Team:** Philip Andree C. Tupas and Jomar B. Ligas
-
-<!-- TODO: Write your chatbot's name, selected SDG, audience, purpose, and scope. -->
+*Wais sa basura, wais sa bulsa.* A chatbot that helps Filipino households, students and small food businesses sort, reduce and compost waste.
 
 **Live app:** https://ecowais-chatbot-genai.onrender.com
 
-## First setup
+**Team:** Philip Andree C. Tupas and Jomar B. Ligas (DS314 final project)
 
-Use Python 3.11 or 3.12. Open a terminal in the folder with main.py.
+## SDG and use case
+
+SDG 12, Responsible Consumption and Production (targets 12.3, 12.5 and 12.8). Users can look up waste laws, sort items, estimate waste from a habit, plan composting and find types of drop-off places.
+
+## Features
+
+- RAG with BM25 keyword search over 25 documents (19 real-source summaries, 6 synthetic)
+- Tools: knowledge search, item sorting, waste impact, composting plan, drop-off options, profile update
+- Session memory: last 10 messages and a small profile
+- LangGraph workflow with an input guard and a five-decision limit
+
+## Setup
+
+Use Python 3.11 or 3.12.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Put your Gemini key in `.env`. On macOS or Linux, use `python3`, `.venv/bin/python` and `cp`.
+
+| Variable | Required | Value |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Yes | Your Gemini API key |
+| `GEMINI_MODEL` | No | Default `gemini-3.1-flash-lite` |
+
+## Run
+
+```powershell
 .\.venv\Scripts\python.exe main.py
 ```
 
-Open http://127.0.0.1:8000/. Fill in agent/prompt.py and add your own Gemini key
-to the included .env file, then restart to enable model responses. The page displays a setup message
-until those fields are configured.
+Open http://127.0.0.1:8000.
 
-On macOS or Linux, create the environment with python3, use .venv/bin/python
-for installation and startup. The ZIP includes a blank .env file.
+## Tests (no API key needed)
 
-## Where to build
+```powershell
+.\.venv\Scripts\python.exe tests/test_retrieval.py
+.\.venv\Scripts\python.exe tests/test_tools.py
+.\.venv\Scripts\python.exe tests/test_memory.py
+```
 
-- agent/prompt.py defines the purpose, scope, guardrails, and tool instructions.
-- knowledge/ holds your source material.
-- tools/retrieval.py is the place to implement your retrieval.
-- tools/registry.py registers tool descriptions, validated inputs, and functions.
-- agent/controller.py obtains model decisions and supplies recent context.
-- agent/workflow.py runs the graph and bounds its decisions.
-- agent/memory.py keeps recent history in the running process.
-- main.py connects browser messages to the workflow.
-- web/ contains the page, styling, and message handling.
+After editing `knowledge/sources/`, run `python scripts/build_knowledge.py`.
 
-Follow the TODO comments. Implement the retrieval and tools required by your
-project brief. The tool registry starts empty. Memory holds up to ten recent
-messages per browser session and resets on server restart or session expiry.
-New conversation clears that session's history.
+## Deploy on Render
 
-<!-- TODO: Document sources, data preparation, tools, workflow, guardrails,
-test results, limitations, and each partner's contributions. -->
+- Build command: `pip install -r requirements.txt`
+- Start command: `python -m uvicorn main:app --host 0.0.0.0 --port $PORT`
+- Environment variables: `GEMINI_API_KEY`, `GEMINI_MODEL`, `PYTHON_VERSION=3.12`
 
-## Deployment
+## Known limitations
 
-Put main.py and requirements.txt at the GitHub repository root.
-Create a Python web service on Render.
+- General guidance only; confirm local rules with the barangay or LGU.
+- Item list, composting rules, drop-off types and some guides are synthetic.
+- Impact figures use assumed weights; no CO2 estimates.
+- The bot may choose a different tool than expected, list unused sources or add details not in its data.
+- Memory clears on restart, after an hour idle or with New conversation.
+- No rate limit, and the free server takes about a minute to wake.
 
-- Build command: pip install -r requirements.txt
-- Start command: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
-- Set GEMINI_API_KEY in Render's environment variables.
-- Set GEMINI_MODEL there if you select a different model.
-
-Keep .env out of GitHub. Test model access, quota, and your completed features
-before the demonstration.
-
-<!-- TODO: Add your GitHub and deployed app links. -->
-
-The ZIP includes .env with an empty API key. Keep your filled-in .env private.
-Git ignores .env. If you download your project from GitHub later, create .env
-locally with GEMINI_API_KEY and GEMINI_MODEL before running it.
+Never commit `.env` or API keys.
