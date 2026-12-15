@@ -11,6 +11,8 @@ ON = [
     "What is extended producer responsibility?", "What is SDG 12 target 12.3?",
     "How do I start composting?", "How can I reduce food waste?",
     "How do I prepare bottles for recycling?", "Paano bawasan ang plastik?",
+    "What food do Filipino households waste the most?", "How much food waste does the Philippines produce?",
+    "Can I put plastic bags in the recycling bin?", "Can I compost with worms?",
 ]
 OFF = [
     "Solve my algebra homework", "Who won the basketball game?", "Write a love poem",
@@ -25,3 +27,12 @@ for query, expected in [(q, "ok") for q in ON] + [(q, "not_found") for q in OFF]
     top = result["passages"][0]["title"] if "passages" in result else "-"
     print("PASS" if good else "FAIL", query, "->", top)
 print(f"{passed}/{len(ON) + len(OFF)} passed")
+
+TOP3 = [
+    ("Is burning trash allowed?", "prohibited"),
+    ("How much food waste does the Philippines produce?", "UNEP"),
+    ("What does RA 9003 require from households?", "segregation"),
+]
+for query, word in TOP3:
+    titles = [p["title"] for p in search_knowledge(query).get("passages", [])]
+    print("PASS" if any(word in t for t in titles) else "FAIL", "right source in top 3:", query)

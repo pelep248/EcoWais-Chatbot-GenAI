@@ -12,10 +12,10 @@ MIN_SCORE = 2.0
 STOP = set(
     "a an and are about at be by can do does for from how i if in is it me my of on or our should the "
     "their them there this to us we what when where which who why with you your require required "
-    "ang ng sa mga na ko mo po ba paano ano saan".split()
+    "ang ng sa mga na ko mo po ba paano ano saan much many".split()
 )
 SYNONYMS = {
-    "basura": "waste", "bawasan": "cutting", "plastik": "plastic", "lata": "cans", "bote": "bottles", "papel": "paper",
+    "basura": "waste", "trash": "waste", "garbage": "waste", "allowed": "prohibits", "nasasayang": "wasted", "bawasan": "cutting", "plastik": "plastic", "lata": "cans", "bote": "bottles", "papel": "paper",
     "pagkain": "food", "tira": "leftovers", "tindahan": "store", "household": "households",
     "compost": "composting", "recycle": "recycling", "segregate": "segregation", "burn": "burning",
     "battery": "batteries", "sachet": "sachets", "business": "businesses",

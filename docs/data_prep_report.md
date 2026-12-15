@@ -1,8 +1,8 @@
 # Data preparation report
 
-- Source files: 13
-- Passages: 13
-- Real: 7
+- Source files: 25
+- Passages: 25
+- Real: 19
 - Synthetic: 6
 - Duplicate paragraphs removed: 0
-- Average words per passage: 57
+- Average words per passage: 46
