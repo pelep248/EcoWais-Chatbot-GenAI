@@ -65,7 +65,8 @@ def chat(body: ChatInput, request: Request, response: Response):
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, "Please wait for your previous message to finish.")
     try:
-        result = reply(body.message, list(conversation.messages))
+        result = reply(body.message, list(conversation.messages), dict(conversation.profile))
+        conversation.profile = result.pop("profile")
         conversation.remember(body.message, result["answer"])
         return result
     finally:

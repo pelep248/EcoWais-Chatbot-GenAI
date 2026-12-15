@@ -15,6 +15,7 @@ class Conversation:
     messages: list[dict] = field(default_factory=list)
     touched: float = field(default_factory=monotonic)
     lock: Lock = field(default_factory=Lock)
+    profile: dict = field(default_factory=dict)
 
     def remember(self, user, reply):
         self.messages.extend([

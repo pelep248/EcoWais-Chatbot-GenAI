@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from tools.composting import CompostInput, plan_composting
 from tools.dropoff import DropOffInput, find_drop_off_options
 from tools.impact import ImpactInput, calculate_waste_impact
+from tools.profile import ProfileInput, update_user_profile
 from tools.retrieval import SearchInput, search_knowledge
 from tools.waste_items import ItemInput, classify_waste_item
 
@@ -36,6 +37,11 @@ class Tool:
 # Define input models with extra="forbid", validate required fields, and match
 # field names to the function's parameters.
 TOOLS: dict[str, Tool] = {
+    "update_user_profile": Tool(
+        "Save household size, user type or whether there is a yard, when the user states one "
+        "that is not already in profile. Then continue with the request.",
+        ProfileInput, update_user_profile,
+    ),
     "search_knowledge": Tool(
         "Search the waste knowledge base. Use for laws, SDG 12, concepts and how-to questions. "
         "Do not use for greetings or off-topic requests. Write the query in English.",

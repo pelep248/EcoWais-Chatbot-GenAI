@@ -23,6 +23,7 @@ class State(TypedDict):
     steps: int
     answer: str
     flags: list[str]
+    profile: dict
 
 
 def input_guard(state):
@@ -76,7 +77,10 @@ def execute_tool(state):
         except Exception as error:
             logger.warning("Tool %s failed (%s)", name, type(error).__name__)
             result = {"status": "error", "detail": "The tool failed. Try a different request."}
-    return {"observations": state["observations"] + [{"tool": name, "result": result}]}
+    profile = state["profile"]
+    if name == "update_user_profile" and result.get("status") == "ok":
+        profile = {**profile, **result["saved"]}
+    return {"observations": state["observations"] + [{"tool": name, "result": result}], "profile": profile}
 
 
 def next_step(state):
@@ -100,7 +104,7 @@ builder.add_edge("tool", "decide")
 graph = builder.compile()
 
 
-def reply(query, history):
+def reply(query, history, profile=None):
     result = graph.invoke({
         "query": query,
         "history": history,
@@ -109,5 +113,7 @@ def reply(query, history):
         "steps": 0,
         "answer": "",
         "flags": [],
+        "profile": profile or {},
     })
-    return {"answer": result["answer"], "tools": [item["tool"] for item in result["observations"]]}
+    return {"answer": result["answer"], "tools": [item["tool"] for item in result["observations"]],
+            "profile": result["profile"]}
