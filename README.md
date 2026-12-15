@@ -2,6 +2,8 @@
 
 <!-- TODO: Write your chatbot's name, selected SDG, audience, purpose, and scope. -->
 
+**Live app:** https://ecowais-chatbot-genai.onrender.com
+
 ## First setup
 
 Use Python 3.11 or 3.12. Open a terminal in the folder with main.py.
