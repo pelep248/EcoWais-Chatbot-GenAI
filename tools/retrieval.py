@@ -15,7 +15,7 @@ STOP = set(
     "ang ng sa mga na ko mo po ba paano ano saan much many".split()
 )
 SYNONYMS = {
-    "basura": "waste", "trash": "waste", "garbage": "waste", "allowed": "prohibits", "nasasayang": "wasted", "bawasan": "cutting", "plastik": "plastic", "lata": "cans", "bote": "bottles", "papel": "paper",
+    "basura": "waste", "philippines": "philippine", "trash": "waste", "garbage": "waste", "allowed": "prohibits", "nasasayang": "wasted", "bawasan": "cutting", "plastik": "plastic", "lata": "cans", "bote": "bottles", "papel": "paper",
     "pagkain": "food", "tira": "leftovers", "tindahan": "store", "household": "households",
     "compost": "composting", "recycle": "recycling", "segregate": "segregation", "burn": "burning",
     "battery": "batteries", "sachet": "sachets", "business": "businesses",
@@ -54,7 +54,7 @@ def search_knowledge(query):
     hits = [
         {key: DOCS[i][key] for key in ("title", "passage", "synthetic")} | {"score": round(s, 2)}
         for s, i in ranked
-        if s >= MIN_SCORE and s >= ranked[0][0] * 0.5
+        if s >= MIN_SCORE and s >= ranked[0][0] * 0.65
     ]
     if not hits:
         return {"status": "not_found", "note": "No relevant passage. Say you do not have this information."}

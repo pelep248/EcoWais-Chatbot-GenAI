@@ -1,4 +1,8 @@
-# Your Project Name
+# EcoWais
+
+SDG 12 chatbot that helps Filipino households, students and small food businesses cut waste.
+
+**Team:** Philip Andree C. Tupas and Jomar B. Ligas
 
 <!-- TODO: Write your chatbot's name, selected SDG, audience, purpose, and scope. -->
 

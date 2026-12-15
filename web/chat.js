@@ -15,7 +15,7 @@ function addMessage(role, message) {
   const row = document.createElement("article");
   row.className = role;
   // Plain text keeps user and model text from becoming executable HTML.
-  row.textContent = (role === "user" ? "You: " : "Chatbot: ") + message;
+  row.textContent = (role === "user" ? "You: " : "EcoWais: ") + message;
   messages.append(row);
 }
 
@@ -73,4 +73,12 @@ request("/api/session").then((session) => {
   setBusy(false);
 }).catch((error) => {
   status.textContent = error.message + " Refresh the page to reconnect.";
+});
+
+document.querySelectorAll("#examples button").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (send.disabled) return;
+    input.value = button.textContent;
+    form.requestSubmit();
+  });
 });

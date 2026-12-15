@@ -1,19 +1,23 @@
-/* TODO: Customize the colors and typography for your audience and brand. */
 :root {
   font: 16px/1.5 system-ui, sans-serif;
-  color: #18302c;
-  background: #f0f5f2;
+  color: #16321f;
+  background: #f2f7ee;
 }
 body { margin: 0; padding: 1rem; }
-main { max-width: 44rem; margin: 3rem auto; }
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); }
-header p { margin: .25rem 0; }
-#status { min-height: 1.5em; color: #395b54; }
-article { border: 1px solid #c8dbd1; background: white; padding: .7rem .9rem; margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-article.user { background: #dcece5; }
+main { max-width: 44rem; margin: 1.5rem auto; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; border-bottom: 4px solid #bf8b2e; padding-bottom: .8rem; }
+h1 { margin: .2rem 0 0; color: #1f6b3a; font-size: clamp(1.8rem, 6vw, 2.6rem); }
+header p { margin: .15rem 0; }
+.badge { display: inline-block; background: #bf8b2e; color: #16240f; font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 1rem; }
+.tagline { font-weight: 600; color: #7a5612; }
+#status { min-height: 1.5em; color: #3f6049; font-size: .9rem; }
+#examples { display: flex; flex-wrap: wrap; gap: .5rem; }
+#examples button { background: white; color: #1f6b3a; border: 1px solid #8fbf9d; border-radius: 1rem; font-size: .9rem; }
+article { border: 1px solid #cbe0cf; background: white; padding: .7rem .9rem; margin: .6rem 0; border-radius: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+article.user { background: #dff0d8; margin-left: 2rem; }
 form { display: grid; gap: .5rem; margin-top: 1.2rem; }
 textarea, button { font: inherit; }
-textarea { padding: .6rem; border: 1px solid #53786d; border-radius: .3rem; }
-button { width: fit-content; padding: .45rem .8rem; border: 0; border-radius: .3rem; background: #215746; color: white; cursor: pointer; }
+textarea { padding: .6rem; border: 1px solid #5d8a68; border-radius: .5rem; }
+button { width: fit-content; padding: .45rem .9rem; border: 0; border-radius: .5rem; background: #1f6b3a; color: white; cursor: pointer; }
 button:disabled { opacity: .55; cursor: default; }
+footer { margin-top: 1.5rem; font-size: .8rem; color: #4f6655; }
