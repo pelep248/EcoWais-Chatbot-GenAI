@@ -16,7 +16,7 @@ from agent.memory import open_conversation
 from agent.prompt import SYSTEM_PROMPT
 from agent.workflow import reply
 
-app = FastAPI(title="DS314 Chatbot Starter")
+app = FastAPI(title="EcoWais")
 app.mount("/web", StaticFiles(directory=ROOT / "web"), name="web")
 COOKIE = "ds314_session"
 
